@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F4F3F1">
 <meta name="format-detection" content="telephone=no">
 <title>구동영 ♥ 김단비 결혼합니다</title>
 <meta name="description" content="2027년 4월 11일 일요일 오후 12시, 그랜드힐컨벤션 3층 그랜드볼룸홀">
@@ -36,27 +36,30 @@
   }
   /* ───────── 디자인 토큰: 포인트 컬러는 --point 하나만 바꾸면 됩니다 ───────── */
   :root {
-    /* ── 컬러: 순백 배경 + 글자에만 포인트 ── */
+    /* ── 컬러: 웜 그레이지 & 토프 (toourguest 'seychelles' 참고) ── */
     --bg: #FFFFFF;             /* 전체 배경 */
-    --rose: #C27A85;           /* 메인 포인트 (더스티 로즈) — 이름·날짜 */
-    --wine: #7D4E57;           /* 서브 포인트 (모브 브라운) — 제목·영문·버튼 */
-    --text: #333333;           /* 본문 글씨 · 부모님 성함 */
-    --sub: #888888;            /* 보조 텍스트 */
-    --line: #EEEEEE;           /* 구분선 */
+    --taupe: #9B8D82;          /* 포인트 (토프) — 영문 문구·신랑/신부 표시·달력 강조 */
+    --taupe-dark: #6F6259;     /* 진한 토프 — 버튼·강조 숫자·교통 항목명 */
+    --taupe-light: #DAD0C7;    /* 연한 토프 — 흰 버튼 테두리 */
+    --text: #555555;           /* 본문 글씨 */
+    --sub: #999999;            /* 보조 텍스트 */
+    --line: #EDE7E3;           /* 구분선 (따뜻한 베이지 그레이) */
 
-    --name: var(--rose);       /* 신랑·신부 이름 */
-    --title: var(--wine);      /* 메인 타이틀 · 섹션 제목 · 특별한 강조 */
-    --date: var(--rose);       /* 날짜 및 예식 시간 · SAVE THE DATE */
-    --point: var(--wine);      /* 선택·포커스, 교통 안내 항목명 등 */
+    --rose: var(--taupe);      /* (호환용) 메인 포인트 */
+    --wine: var(--taupe-dark); /* (호환용) 서브 포인트 */
+    --name: #111111;           /* 신랑·신부 이름 */
+    --title: #222222;          /* 메인 타이틀 · 섹션 제목 */
+    --date: #222222;           /* 날짜 및 예식 시간 */
+    --point: var(--taupe-dark);/* 선택·포커스, 교통 안내 항목명 등 */
     --point-soft: #FFFFFF;
-    --btn: var(--wine);        /* 강조 버튼: 딥 와인 배경 + 흰 글씨 */
+    --btn: var(--taupe-dark);  /* 강조 버튼: 진한 토프 배경 + 흰 글씨 */
     --btn-text: #FFFFFF;
-    --bg-alt: #FAFAFA;         /* 사진·지도가 뜨기 전 자리 (거의 흰색에 가까운 무채색) */
-    --bg-outer: #F5F5F5;       /* PC에서 청첩장 바깥 여백 */
+    --bg-alt: #F4F3F1;         /* 사진·지도가 뜨기 전 자리 (그레이지) */
+    --bg-outer: #F4F3F1;       /* PC에서 청첩장 바깥 여백 */
     --paper: #FFFFFF;
-    --faint: #AAAAAA;
-    --sunday: #888888;         /* 달력 일요일 */
-    --groom: var(--wine);      /* 소개 카드 '신랑' 표시 (신부는 로즈) */
+    --faint: #BBBBBB;
+    --sunday: #999999;         /* 달력 일요일 */
+    --groom: var(--taupe);     /* 소개 카드 '신랑' 표시 */
 
     /* ── 서체 ── */
     --serif: "ChosunGu", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;   /* 메인 타이틀·이름 (조선굴림체) */
@@ -68,7 +71,7 @@
     /* ── 글자 크기 ── */
     --fs-en: 13px;        /* 상단 영문 문구 (자간 2px) */
     --en-weight: 600;     /* 영문 문구 굵기 (Cormorant는 획이 가늘어 SemiBold여야 Regular 정도로 보임) */
-    --en-color: var(--wine); /* 영문 문구 색 */
+    --en-color: var(--taupe); /* 영문 문구 색 */
     --fs-name: 32px;      /* 신랑·신부 이름 (자간 1px) */
     --fs-main: 24px;      /* 메인 타이틀 */
     --fs-title: 19px;     /* 섹션별 소제목 */
@@ -150,11 +153,11 @@
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     height: 44px; padding: 0 20px;
-    border: 1px solid var(--wine); border-radius: var(--radius);
-    background: var(--paper); font-size: var(--fs-btn); font-weight: var(--medium); color: var(--wine);
+    border: 1px solid var(--taupe-light); border-radius: var(--radius);
+    background: var(--paper); font-size: var(--fs-btn); font-weight: var(--medium); color: var(--taupe-dark);
     transition: filter .2s, background .2s;
   }
-  .btn:active { background: #FAF4F5; }
+  .btn:active { background: var(--bg-alt); }
   .btn.primary { background: var(--btn); border-color: var(--btn); color: var(--btn-text); }
   .btn.primary:active { filter: brightness(.92); }
   .btn.block { width: 100%; }
@@ -220,7 +223,7 @@
   .calendar .sun { color: var(--sunday); }
   .calendar .sat { color: var(--sub); }
   .calendar .wd span {
-    width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rose); color: var(--rose);
+    width: 36px; height: 36px; border-radius: 50%; background: var(--taupe); color: #FFFFFF;
     display: inline-flex; align-items: center; justify-content: center;
   }
   .countdown { display: flex; justify-content: center; gap: 10px; margin: 36px 0 22px; }
