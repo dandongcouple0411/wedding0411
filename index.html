@@ -24,11 +24,16 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Gowun+Dodum&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://hangeul.pstatic.net/hangeul_static/css/maru-buri.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
 <style>
+  /* 조선굴림체 (조선일보 무료 폰트, 눈누 배포본) */
+  @font-face {
+    font-family: "ChosunGu";
+    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/ChosunGu.woff") format("woff");
+    font-weight: normal; font-style: normal; font-display: swap;
+  }
   /* ───────── 디자인 토큰: 포인트 컬러는 --point 하나만 바꾸면 됩니다 ───────── */
   :root {
     /* ── 컬러: 순백 배경 + 글자에만 포인트 ── */
@@ -54,11 +59,11 @@
     --groom: var(--wine);      /* 소개 카드 '신랑' 표시 (신부는 로즈) */
 
     /* ── 서체 ── */
-    --serif: "MaruBuri", "Nanum Myeongjo", "AppleMyungjo", serif;   /* 메인 타이틀·이름 */
+    --serif: "ChosunGu", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;   /* 메인 타이틀·이름 (조선굴림체) */
     --en: "Cormorant Garamond", "Times New Roman", serif;          /* 영문 포인트 */
-    --sans: "Gowun Dodum", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; /* 본문 */
+    --sans: "ChosunGu", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; /* 본문 */
     --regular: 400;
-    --medium: 400;        /* 고운돋움은 굵기가 하나뿐이라 Medium도 Regular로 표시 (가짜 굵게 방지) */
+    --medium: 400;        /* 조선굴림체는 굵기가 하나뿐이라 Medium도 Regular로 표시 (가짜 굵게 방지) */
 
     /* ── 글자 크기 ── */
     --fs-en: 13px;        /* 상단 영문 문구 (자간 2px) */
