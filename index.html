@@ -55,7 +55,8 @@
     --btn: var(--taupe-dark);  /* 강조 버튼: 진한 토프 배경 + 흰 글씨 */
     --btn-text: #FFFFFF;
     --bg-alt: #F4F3F1;         /* 사진·지도가 뜨기 전 자리 (그레이지) */
-    --bg-outer: #F4F3F1;       /* PC에서 청첩장 바깥 여백 */
+    --bg-outer: #E9E6E2;       /* PC에서 청첩장 바깥 여백 (페이지보다 한 톤 진하게) */
+    --page-bg: #F4F3F1;        /* 청첩장 바탕 (그레이지) — 섹션은 흰 카드로 올라감 */
     --paper: #FFFFFF;
     --faint: #BBBBBB;
     --sunday: #999999;         /* 달력 일요일 */
@@ -111,13 +112,16 @@
   .page {
     max-width: 480px;
     margin: 0 auto;
-    background: var(--bg);
+    background: var(--page-bg);
     min-height: 100vh;
     overflow: hidden;
   }
 
-  section { padding: 88px 28px; text-align: center; }
-  section + section { border-top: 1px solid var(--line); }
+  /* 섹션 = 그레이지 바탕 위의 흰 카드 */
+  section {
+    padding: 64px 24px; text-align: center;
+    margin: 12px; background: var(--paper); border-radius: 16px; overflow: hidden;
+  }
   .label {
     font-family: var(--en);
     font-size: var(--fs-en);
@@ -170,7 +174,7 @@
   .icon-btn svg { width: 16px; height: 16px; }
 
   /* ───────── 1. 커버 ───────── */
-  .cover { padding: 0 0 72px; border: 0; }
+  .cover { padding: 0 0 56px; margin: 0; border-radius: 0; background: transparent; }
   .cover-photo { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--line); }
   .cover-photo img { width: 100%; height: 100%; object-fit: cover; animation: coverIn 2.2s ease both; }
   @keyframes coverIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
@@ -285,7 +289,7 @@
   }
   .venue-tel a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
   .map {
-    height: 260px; margin: 0 -28px; background: var(--bg-alt); position: relative;
+    height: 260px; margin: 0 -24px; background: var(--bg-alt); position: relative;
     display: flex; align-items: center; justify-content: center; color: var(--sub); font-size: 13px;
   }
   .map-fallback { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px; }
@@ -353,7 +357,7 @@
 
   /* ───────── 9. 공유 ───────── */
   .share { display: grid; gap: 10px; }
-  footer { padding: 40px 28px calc(env(safe-area-inset-bottom) + 48px); text-align: center; font-family: var(--en); font-size: var(--fs-foot); font-weight: var(--en-weight); letter-spacing: 2px; color: var(--sub); border-top: 1px solid var(--line); }
+  footer { padding: 40px 28px calc(env(safe-area-inset-bottom) + 48px); text-align: center; font-family: var(--en); font-size: var(--fs-foot); font-weight: var(--en-weight); letter-spacing: 2px; color: var(--sub); }
 
   /* ───────── 바텀시트 / 토스트 / 음악 ───────── */
   .sheet-wrap { position: fixed; inset: 0; z-index: 90; display: none; }
