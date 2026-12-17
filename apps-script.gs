@@ -42,8 +42,13 @@ function doGet(e) {
   if (e.parameter.action === 'guestbook') {
     const rows = sheet_('guestbook').getDataRange().getValues().slice(1);
     const items = rows
-      .filter((r) => r[3] !== true && String(r[3]).toUpperCase() !== 'TRUE')
-      .map((r) => ({ createdAt: new Date(r[0]).toISOString(), name: String(r[1]), message: String(r[2]) }))
+      .filter((r) => r[1] !== '' && r[2] !== '')                                  // 빈 줄 건너뛰기
+      .filter((r) => r[3] !== true && String(r[3]).toUpperCase() !== 'TRUE')       // 숨김 처리한 글 제외
+      .map((r) => ({
+        createdAt: r[0] instanceof Date ? r[0].toISOString() : '',
+        name: String(r[1]),
+        message: String(r[2]),
+      }))
       .reverse()
       .slice(0, 300);
     return json_({ ok: true, items });
