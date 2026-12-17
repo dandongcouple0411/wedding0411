@@ -24,16 +24,9 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Crimson+Pro:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 
 <style>
-  /* 조선굴림체 (조선일보 무료 폰트, 눈누 배포본) */
-  @font-face {
-    font-family: "ChosunGu";
-    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@1.0/ChosunGu.woff") format("woff");
-    font-weight: normal; font-style: normal; font-display: swap;
-  }
   /* ───────── 디자인 토큰: 포인트 컬러는 --point 하나만 바꾸면 됩니다 ───────── */
   :root {
     /* ── 컬러: 웜 그레이지 & 토프 (toourguest 'seychelles' 참고) ── */
@@ -41,8 +34,8 @@
     --taupe: #9B8D82;          /* 포인트 (토프) — 영문 문구·신랑/신부 표시·달력 강조 */
     --taupe-dark: #6F6259;     /* 진한 토프 — 버튼·강조 숫자·교통 항목명 */
     --taupe-light: #DAD0C7;    /* 연한 토프 — 흰 버튼 테두리 */
-    --text: #555555;           /* 본문 글씨 */
-    --sub: #999999;            /* 보조 텍스트 */
+    --text: #4D4C4C;           /* 본문 글씨 (선명하게 한 톤 진하게) */
+    --sub: #888888;            /* 보조 텍스트 */
     --line: #E4DED8;           /* 구분선 (그레이지 바탕 위에서 보이는 웜 그레이) */
 
     --rose: var(--taupe);      /* (호환용) 메인 포인트 */
@@ -63,25 +56,25 @@
     --groom: var(--taupe);     /* 소개 카드 '신랑' 표시 */
 
     /* ── 서체 ── */
-    --serif: "ChosunGu", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;   /* 메인 타이틀·이름 (조선굴림체) */
-    --en: "Cormorant Garamond", "Times New Roman", serif;          /* 영문 포인트 */
-    --sans: "ChosunGu", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; /* 본문 */
+    --serif: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;   /* 메인 타이틀·이름 (고운돋움) */
+    --en: "Crimson Pro", "Times New Roman", serif;                 /* 영문 포인트 */
+    --sans: "Gowun Dodum", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; /* 본문 */
     --regular: 400;
-    --medium: 400;        /* 조선굴림체는 굵기가 하나뿐이라 Medium도 Regular로 표시 (가짜 굵게 방지) */
+    --medium: 400;        /* 고운돋움은 굵기가 하나뿐이라 Medium도 Regular로 표시 (가짜 굵게 방지) */
 
     /* ── 글자 크기 ── */
-    --fs-en: 13px;        /* 상단 영문 문구 (자간 2px) */
-    --en-weight: 600;     /* 영문 문구 굵기 (Cormorant는 획이 가늘어 SemiBold여야 Regular 정도로 보임) */
+    --fs-en: 14px;        /* 상단 영문 문구 (자간 2px) */
+    --en-weight: 500;     /* 영문 문구 굵기 (Crimson Pro Medium) */
     --en-color: var(--taupe); /* 영문 문구 색 */
     --fs-name: 32px;      /* 신랑·신부 이름 (자간 1px) */
     --fs-main: 24px;      /* 메인 타이틀 */
     --fs-title: 19px;     /* 섹션별 소제목 */
     --fs-date: 15px;      /* 예식 날짜 및 시간 (Medium) */
     --fs-greeting: 15px;  /* 초대 인사말 (줄 간격 1.8) */
-    --fs-body: 14px;      /* 본문 및 상세 안내 (줄 간격 1.8) */
-    --fs-parent: 14px;    /* 부모님 성함 (Medium) */
-    --fs-detail: 13px;    /* 계좌번호 및 연락처 */
-    --fs-btn: 14px;       /* 버튼 텍스트 (Medium) */
+    --fs-body: 15px;      /* 본문 및 상세 안내 (줄 간격 1.8) */
+    --fs-parent: 15px;    /* 부모님 성함 */
+    --fs-detail: 14px;    /* 계좌번호 및 연락처 */
+    --fs-btn: 15px;       /* 버튼 텍스트 */
     --fs-foot: 12px;      /* 하단 안내 및 저작권 문구 */
     font-variant-numeric: lining-nums;
     --radius: 10px;
@@ -100,7 +93,6 @@
     line-height: 1.8;
     letter-spacing: -0.01em;
     word-break: keep-all;
-    -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
   body.locked { position: fixed; left: 0; right: 0; overflow: hidden; }
@@ -234,6 +226,9 @@
   .countdown .sep { min-width: auto; font-family: var(--en); font-size: 24px; color: var(--faint); padding-top: 2px; }
   .dday-msg { font-size: var(--fs-body); color: var(--sub); margin: 0; }
   .dday-msg b { color: var(--wine); font-weight: var(--medium); }
+  .love-msg { margin: 8px 0 0; font-size: var(--fs-body); color: var(--sub); }
+  .love-msg b { color: var(--wine); font-weight: var(--medium); }
+  .love-msg .heart { display: inline-block; width: 13px; height: 13px; margin-right: 5px; vertical-align: -1px; color: var(--taupe); }
 
   /* ───────── 5. 갤러리 ───────── */
   .gallery { padding-left: 0; padding-right: 0; }
@@ -241,8 +236,18 @@
   .gallery .grid button { aspect-ratio: 1; overflow: hidden; background: var(--line); }
   .gallery .grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
   .gallery .grid button:active img { transform: scale(1.03); }
-  .gallery .more { margin-top: 24px; }
+  .gallery .grid { overflow: hidden; }
   .gallery .hidden { display: none; }
+  .gallery .grid button.appear { animation: galleryIn .5s ease both; }
+  @keyframes galleryIn { from { opacity: 0; } to { opacity: 1; } }
+  .gallery-more {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+    margin-top: 22px; padding: 6px 18px; color: var(--sub); font-size: var(--fs-detail);
+  }
+  .gallery-more svg { width: 22px; height: 22px; color: var(--taupe); transition: transform .3s; animation: nudge 1.8s ease-in-out infinite; }
+  .gallery-more[aria-expanded="true"] svg { transform: rotate(180deg); animation: none; }
+  @keyframes nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 3px; } }
+  @media (prefers-reduced-motion: reduce) { .gallery-more svg { animation: none; } }
 
   .lightbox {
     position: fixed; inset: 0; z-index: 100; background: rgba(17, 17, 17, .96);
@@ -421,6 +426,51 @@
   .bgm .on { display: none; } .bgm.playing .on { display: block; } .bgm.playing .off { display: none; }
   .bgm.playing svg { animation: spin 6s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ───────── 오프닝 애니메이션 (접속 직후 약 5초, 화면을 누르면 건너뜀) ───────── */
+  .opening { display: none; }
+  .js .opening {
+    display: block; position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 480px; z-index: 150; overflow: hidden; background: #FFFFFF; cursor: pointer;
+    transition: opacity .8s ease;
+  }
+  .js .opening.out { opacity: 0; pointer-events: none; }
+  .opening-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); }
+  .opening-dim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.22) 0%, rgba(0,0,0,.42) 100%); opacity: 0; }
+  .opening-heart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .opening-heart path { fill: none; stroke: rgba(255,255,255,.85); stroke-width: .35; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .opening canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .opening-text { position: absolute; left: 12px; right: 12px; top: 47%; height: 120px; color: #FFFFFF; text-align: center; text-shadow: 0 1px 14px rgba(0,0,0,.28); }
+  .opening-script {
+    position: absolute; left: 0; right: 0; top: 0; margin: 0;
+    font-family: "Pinyon Script", "Crimson Pro", serif; font-size: 44px; line-height: 64px; white-space: nowrap; opacity: 0;
+    /* 왼쪽에서 오른쪽으로 써지듯 드러나는 마스크 */
+    -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    -webkit-mask-size: 250% 100%; mask-size: 250% 100%;
+    -webkit-mask-position: 100% 0; mask-position: 100% 0;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  }
+  .opening-sub { position: absolute; left: 0; right: 0; top: 74px; margin: 0; font-family: "Crimson Pro", "Gowun Dodum", sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 2px; opacity: 0; }
+  .opening-skip { position: absolute; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom) + 28px); margin: 0; text-align: center; font-size: 12px; color: rgba(255,255,255,.75); opacity: 0; }
+  .opening-veil { position: absolute; inset: 0; background: #FFFFFF; }
+
+  .opening.play .opening-veil { animation: introFadeOut 1s ease forwards; }
+  .opening.play .opening-photo { animation: introZoom 6s ease-out forwards; }
+  .opening.play .opening-dim { animation: introFadeIn .7s ease .3s forwards; }
+  .opening.play .opening-heart path { animation: introDraw 2.4s ease-in-out .8s forwards; }
+  .opening.play .s1 { animation: introWrite 1.2s ease-out .7s forwards, introFadeOut .4s ease 2.3s forwards; }
+  .opening.play .s2 { animation: introWrite 1.2s ease-out 2.6s forwards; }
+  .opening.play .opening-sub { animation: introFadeUp .6s ease 3.5s forwards; }
+  .opening.play .opening-skip { animation: introFadeIn .6s ease 1.2s forwards; }
+  @keyframes introFadeOut { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes introFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes introZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+  @keyframes introDraw { to { stroke-dashoffset: 0; } }
+  @keyframes introWrite {
+    from { opacity: 1; -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    to { opacity: 1; -webkit-mask-position: 0 0; mask-position: 0 0; }
+  }
+  @keyframes introFadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -447,24 +497,28 @@ const CONFIG = {
     name: "구동영", short: "동영", phone: "010-0000-0000", relation: "차남",
     // 신랑·신부 소개 카드
     photo: "groom.jpg",                         // images/ 폴더 안 파일명 (정사각형 권장)
-    birth: "[93년 8월 3일]",           // 생년월일 (예시값 — 실제로 바꾸세요)
-    intro: ["[나를 표현하는 말 1]", "[나를 표현하는 말 2]"],
-    pledge: "나무 같은 남편이\n되겠습니다",
+    birth: "",                          // 생년월일 (비워 두면 표시 안 함)
+    intro: [],                          // 소개 문구 (비워 두면 표시 안 함)
+    pledge: "",                         // 다짐 한마디 (비워 두면 표시 안 함)
     father: { name: "구명진", phone: "010-0000-0000" },
     mother: { name: "강미령", phone: "010-0000-0000" },
   },
   bride: {
     name: "김단비", short: "단비", phone: "010-0000-0000", relation: "차녀",
     photo: "bride.jpg",
-    birth: "[95년 8월 3일]",
-    intro: ["[나를 표현하는 말 1]", "[나를 표현하는 말 2]"],
-    pledge: "햇살 같은 아내가\n되겠습니다",
+    birth: "",
+    intro: [],
+    pledge: "",
     father: { name: "김상우", phone: "010-0000-0000" },
     mother: { name: "조정연", phone: "010-0000-0000" },
   },
 
   // 예식 일시 (한국 시간)
   date: "2027-04-11T12:00:00+09:00",
+
+  // 두 사람이 처음 만난(사귄) 날 — D-day 아래 '함께한 날'에 쓰입니다. 비워 두면 표시 안 함.
+  // 사귄 첫날을 1일로 셉니다.
+  metDate: "2024-08-31",
 
   venue: {
     name: "그랜드힐컨벤션",
@@ -497,8 +551,16 @@ const CONFIG = {
       "gallery-01.jpg", "gallery-02.jpg", "gallery-03.jpg",
       "gallery-04.jpg", "gallery-05.jpg", "gallery-06.jpg",
       "gallery-07.jpg", "gallery-08.jpg", "gallery-09.jpg",
+      "gallery-10.jpg", "gallery-11.jpg", "gallery-12.jpg",
+      "gallery-13.jpg", "gallery-14.jpg", "gallery-15.jpg",
+      "gallery-16.jpg", "gallery-17.jpg", "gallery-18.jpg",
+      "gallery-19.jpg", "gallery-20.jpg", "gallery-21.jpg",
+      "gallery-22.jpg", "gallery-23.jpg", "gallery-24.jpg",
+      "gallery-25.jpg", "gallery-26.jpg", "gallery-27.jpg",
+      "gallery-28.jpg", "gallery-29.jpg", "gallery-30.jpg",
     ],
-    galleryInitial: 9,       // 처음에 보여줄 장수 (나머지는 '더보기')
+    galleryInitial: 9,       // 처음에 보여줄 장수
+    galleryStep: 12,         // '사진 더보기'를 누를 때마다 더 보여줄 장수 (3의 배수 권장)
   },
 
   // 교통 안내 — 줄 단위 배열. 필요 없는 항목은 지우면 됩니다.
@@ -540,12 +602,34 @@ const CONFIG = {
   rsvpNote: "원활한 예식 준비를 위해\n참석 여부를 미리 알려주시면 감사하겠습니다.",
 
   // 접속하자마자 뜨는 참석 여부 팝업 (false로 바꾸면 끔)
+  // 첫 화면 오프닝 애니메이션 (false로 바꾸면 끔). 손글씨 영문 두 줄이 차례로 써집니다.
+  intro: true,
+  introScript: ["Celebrate with us", "We're getting married"],
+
   rsvpPopup: true,
   rsvpPopupText: "소중한 시간을 내어 결혼식에\n참석해 주시는 모든 분들께 감사드립니다.\n원활한 예식 준비를 위해\n참석 여부를 회신해 주시면\n더욱 감사하겠습니다.",
 };
 /* ════════════════════════════════════════════════════════════════ */
 document.documentElement.classList.add("js");
 </script>
+
+<!-- 오프닝 애니메이션 -->
+<div class="opening" id="opening" aria-hidden="true">
+  <img class="opening-photo" id="openingPhoto" alt="">
+  <div class="opening-dim"></div>
+  <svg class="opening-heart" viewBox="0 0 100 200" preserveAspectRatio="none">
+    <path pathLength="1" d="M50,30 C44,12 30,4 16,6 C2,8 -6,22 -6,44 C-6,92 30,140 50,196"/>
+    <path pathLength="1" d="M50,30 C56,12 70,4 84,6 C98,8 106,22 106,44 C106,92 70,140 50,196"/>
+  </svg>
+  <canvas id="openingPetals"></canvas>
+  <div class="opening-text">
+    <p class="opening-script s1" id="openingS1"></p>
+    <p class="opening-script s2" id="openingS2"></p>
+    <p class="opening-sub" id="openingSub"></p>
+  </div>
+  <p class="opening-skip">화면을 터치하면 바로 넘어갑니다</p>
+  <div class="opening-veil"></div>
+</div>
 
 <div class="page">
 
@@ -583,6 +667,7 @@ document.documentElement.classList.add("js");
     <div class="calendar reveal" id="calGrid"></div>
     <div class="countdown reveal" id="countdown"></div>
     <p class="dday-msg reveal" id="ddayMsg"></p>
+    <p class="love-msg reveal" id="loveMsg" hidden></p>
   </section>
 
   <!-- 5. 갤러리 -->
@@ -590,7 +675,10 @@ document.documentElement.classList.add("js");
     <p class="label reveal">Gallery</p>
     <h2 class="title reveal">우리의 순간</h2>
     <div class="grid reveal" id="galleryGrid"></div>
-    <button class="btn more" id="galleryMore" type="button" hidden>사진 더보기</button>
+    <button class="gallery-more" id="galleryMore" type="button" hidden aria-expanded="false">
+      <span id="galleryMoreLabel">사진 더보기</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
   </section>
 
   <!-- 6~7. 오시는 길 · 교통 안내 -->
@@ -908,9 +996,26 @@ document.documentElement.classList.add("js");
     } else {
       cd.innerHTML = "";
       const days = Math.floor(-diff / 86400e3);
-      msg.innerHTML = days === 0 ? `${names}의 결혼식이 <b>오늘</b>입니다` : `${names}가 함께한 지 <b>${days}일</b>째 되는 날입니다`;
+      msg.innerHTML = days === 0 ? `${names}의 결혼식이 <b>오늘</b>입니다` : `${names}가 결혼한 지 <b>${days}일</b>째 되는 날입니다`;
       clearInterval(tickTimer);
     }
+    renderLove();
+  }
+
+  // 함께한 날 (한국 날짜 기준, 사귄 첫날 = 1일)
+  let loveShownFor = "";
+  function renderLove() {
+    const el = $("#loveMsg");
+    if (!C.metDate || !el) return;
+    const [my, mm, md] = C.metDate.split("-").map(Number);
+    const t = new Date(Date.now() + 9 * 3600e3);
+    const key = `${t.getUTCFullYear()}-${t.getUTCMonth()}-${t.getUTCDate()}`;
+    if (key === loveShownFor) return;  // 날짜가 바뀔 때만 다시 그림
+    loveShownFor = key;
+    const days = Math.round((Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) - Date.UTC(my, mm - 1, md)) / 86400e3) + 1;
+    if (days < 1) return;
+    el.innerHTML = `<svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 4.2 13.5l-1-1.1a5.5 5.5 0 0 1 7.8-7.8l1 1.1 1-1.1a5.5 5.5 0 0 1 7.8 7.8l-1 1.1z"/></svg>함께한 지 <b>${days.toLocaleString()}일</b>째예요`;
+    el.hidden = false;
   }
   const tickTimer = setInterval(tick, 1000);
   tick();
@@ -922,9 +1027,37 @@ document.documentElement.classList.add("js");
        <img src="${esc(img(f))}" alt="" loading="lazy" decoding="async">
      </button>`).join("");
   if (photos.length > C.images.galleryInitial) {
-    const more = $("#galleryMore");
+    const grid = $("#galleryGrid"), more = $("#galleryMore"), label = $("#galleryMoreLabel");
+    const step = C.images.galleryStep || 12;
+    let shown = C.images.galleryInitial;
     more.hidden = false;
-    more.addEventListener("click", () => { $$("#galleryGrid .hidden").forEach((b) => b.classList.remove("hidden")); more.hidden = true; });
+    // 사진 영역 높이를 부드럽게 늘리거나 줄이기
+    const setShown = (n) => {
+      const from = grid.offsetHeight;
+      [...grid.children].forEach((b, i) => {
+        const wasHidden = b.classList.contains("hidden");
+        b.classList.toggle("hidden", i >= n);
+        b.classList.toggle("appear", wasHidden && i < n);
+      });
+      const to = grid.scrollHeight;
+      grid.style.height = `${from}px`;
+      grid.offsetHeight; // reflow
+      grid.style.transition = "height .55s ease";
+      grid.style.height = `${to}px`;
+      setTimeout(() => { grid.style.height = ""; grid.style.transition = ""; }, 600);
+      shown = n;
+      const all = n >= photos.length;
+      label.textContent = all ? "접기" : "사진 더보기";
+      more.setAttribute("aria-expanded", all);
+    };
+    more.addEventListener("click", () => {
+      if (shown >= photos.length) {
+        setShown(C.images.galleryInitial);
+        $("#gallery").scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        setShown(Math.min(photos.length, shown + step));
+      }
+    });
   }
 
   const lb = $("#lightbox"), track = $("#lbTrack");
@@ -1132,6 +1265,77 @@ document.documentElement.classList.add("js");
     }
   });
 
+  /* ── 오프닝 애니메이션 ── */
+  function startPetals(canvas) {
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, raf = 0;
+    const resize = () => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    const spawn = (initial) => ({
+      x: Math.random() * w, y: initial ? Math.random() * h - h * 0.6 : -20 - Math.random() * 80,
+      r: 4 + Math.random() * 5, vy: 0.6 + Math.random() * 0.9,
+      sway: Math.random() * Math.PI * 2, swaySpeed: 0.01 + Math.random() * 0.02,
+      rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.04, a: 0.55 + Math.random() * 0.4,
+    });
+    const petals = Array.from({ length: 26 }, () => spawn(true));
+    const frame = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of petals) {
+        p.y += p.vy; p.sway += p.swaySpeed; p.x += Math.sin(p.sway) * 0.6; p.rot += p.vr;
+        if (p.y > h + 20) Object.assign(p, spawn(false));
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.globalAlpha = p.a; ctx.fillStyle = "#FFF7F5";
+        ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    frame();
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", resize); };
+  }
+
+  const introDone = (function initIntro() {
+    const el = $("#opening");
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!el) return Promise.resolve();
+    if (!C.intro || reduce) { el.remove(); return Promise.resolve(); }
+    return new Promise((resolve) => {
+      const photo = $("#openingPhoto");
+      photo.src = img(C.images.cover);
+      $("#openingS1").textContent = C.introScript[0] || "";
+      $("#openingS2").textContent = C.introScript[1] || "";
+      $("#openingSub").textContent = `${C.groom.name}  |  ${Y}. ${pad(M)}. ${pad(D)}. ${DOW_EN[DOW]}  |  ${C.bride.name}`;
+      lockScroll();
+      const stopPetals = startPetals($("#openingPetals"));
+      let finished = false;
+      const finish = (fast) => {
+        if (finished) return;
+        finished = true;
+        const ms = fast ? 400 : 800;
+        el.style.transitionDuration = `${ms}ms`;
+        el.classList.add("out");
+        setTimeout(() => { stopPetals(); el.remove(); unlockScroll(); resolve(); }, ms);
+      };
+      el.addEventListener("click", () => finish(true));
+      // 손글씨 폰트와 커버 사진을 최대 1.2초까지 기다렸다가 시작
+      const ready = Promise.all([
+        document.fonts ? document.fonts.load('44px "Pinyon Script"').catch(() => {}) : null,
+        new Promise((r) => { if (photo.complete) r(); else { photo.onload = r; photo.onerror = r; } }),
+      ]);
+      Promise.race([ready, new Promise((r) => setTimeout(r, 1200))]).then(() => {
+        el.classList.add("play");
+        setTimeout(() => finish(false), 4900);
+      });
+    });
+  })();
+
   /* ── 접속 시 참석 여부 팝업 ── */
   (function initRsvpPopup() {
     const pop = $("#rsvpPopup");
@@ -1148,7 +1352,8 @@ document.documentElement.classList.add("js");
     $("#popupGo").addEventListener("click", () => { closeSheet(pop); openSheet(rsvpSheet); });
     $("#popupSkip").addEventListener("click", () => { ls("wedding_popup_hide", todayKey()); closeSheet(pop); });
     const skip = !C.rsvpPopup || WEDDING < Date.now() || ls("wedding_rsvp_done") === "1" || ls("wedding_popup_hide") === todayKey();
-    if (!skip) setTimeout(() => { if (!$$(".sheet-wrap.open, .lightbox.open").length) openSheet(pop); }, 900);
+    // 오프닝 애니메이션이 끝난 뒤에 팝업 표시
+    if (!skip) introDone.then(() => setTimeout(() => { if (!$$(".sheet-wrap.open, .lightbox.open").length) openSheet(pop); }, 600));
   })();
 
   /* ── 방명록 ── */
