@@ -109,7 +109,7 @@
     overflow: hidden;
   }
 
-  section { padding: 88px 28px; text-align: center; }
+  section { padding: 64px 24px; text-align: center; }
   section + section { border-top: 1px solid var(--line); }
   .label {
     font-family: var(--en);
@@ -126,7 +126,7 @@
     font-size: var(--fs-title);
     font-weight: var(--regular);
     line-height: 1.5;
-    margin: 0 0 40px;
+    margin: 0 0 32px;
     letter-spacing: 0;
     color: var(--title);
   }
@@ -163,7 +163,7 @@
   .icon-btn svg { width: 16px; height: 16px; }
 
   /* ───────── 1. 커버 ───────── */
-  .cover { padding: 0 0 72px; border: 0; }
+  .cover { padding: 0 0 56px; border: 0; }
   .cover-photo { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--line); }
   .cover-photo img { width: 100%; height: 100%; object-fit: cover; animation: coverIn 2.2s ease both; }
   @keyframes coverIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
@@ -185,27 +185,30 @@
   .greeting-text { font-size: var(--fs-greeting); line-height: 1.8; margin: 0; white-space: pre-line; }
 
   /* ───────── 3. 신랑·신부 ───────── */
-  #couple { padding-left: 14px; padding-right: 14px; }
-  .profiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 44px; }
-  .profile { display: flex; flex-direction: column; align-items: center; min-width: 0; }
-  .profile-photo { width: 100%; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: var(--bg-alt); margin-bottom: 20px; }
-  .profile-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .profile-name { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 10px; line-height: 1.4; }
-  .profile-name .role { font-size: var(--fs-body); }
-  .profile.groom .role { color: var(--groom); }
-  .profile.bride .role { color: var(--rose); }
-  .profile-name .nm { font-size: 17px; color: var(--name); }
-  .profile-name a { display: inline-flex; padding: 4px; margin: -4px; color: var(--text); }
-  .profile-name svg { width: 15px; height: 15px; }
-  .profile .birth { font-size: var(--fs-body); color: var(--text); margin: 0 0 22px; }
-  .profile .intro, .profile .pledge { font-size: var(--fs-greeting); line-height: 1.7; color: var(--text); margin: 0 0 22px; white-space: pre-line; }
-  .profile .parents { font-size: var(--fs-body); color: var(--sub); margin: 0; }
-  .profile .parents b { font-size: var(--fs-parent); font-weight: var(--medium); color: var(--text); }
+  /* 인사말 하단: 혼주와 신랑·신부 */
+  .fam-divider { width: 32px; height: 1px; background: var(--line); margin: 36px auto 24px; }
+  .family { display: grid; gap: 8px; margin: 0 0 24px; }
+  .fam-row { margin: 0; display: flex; justify-content: center; align-items: center; gap: 6px; font-size: var(--fs-body); color: var(--text); }
+  .fam-row .fl { width: 12px; height: 12px; flex: none; color: var(--taupe); opacity: .55; }
+  .fam-row .rel { color: var(--sub); }
+  .fam-row .child { color: var(--name); font-size: 16px; margin-left: 2px; }
+
+  /* PROFILE: 사진과 이름이 번갈아 놓이는 지그재그 */
+  .pf-rows { display: grid; gap: 24px; }
+  .pf-row { display: flex; align-items: center; gap: 16px; }
+  .pf-row.reverse { flex-direction: row-reverse; }
+  .pf-photo { flex: 0 0 42%; aspect-ratio: 4 / 5; border-radius: 4px; overflow: hidden; background: var(--bg-alt); }
+  .pf-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .pf-info { flex: 1; min-width: 0; text-align: right; }
+  .pf-heading { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); line-height: 1.4; }
+  .pf-label { font-size: var(--fs-detail); color: var(--sub); margin-right: 8px; }
+  .pf-name { font-size: 20px; color: var(--name); }
+  .pf-content { margin: 12px 0 0; font-size: var(--fs-detail); line-height: 1.8; color: var(--text); white-space: pre-line; }
 
   /* ───────── 4. 달력 ───────── */
   #calendar .label { color: var(--date); }   /* SAVE THE DATE 자리 */
   .cal-head { font-size: var(--fs-date); font-weight: var(--medium); color: var(--date); margin: 0 0 4px; }
-  .cal-sub { color: var(--sub); font-size: 14px; margin: 0 0 30px; }
+  .cal-sub { color: var(--sub); font-size: 14px; margin: 0 0 24px; }
   .calendar {
     border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
     padding: 22px 6px; display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 8px;
@@ -219,16 +222,25 @@
     width: 36px; height: 36px; border-radius: 50%; background: var(--taupe); color: #FFFFFF;
     display: inline-flex; align-items: center; justify-content: center;
   }
-  .countdown { display: flex; justify-content: center; gap: 10px; margin: 36px 0 22px; }
+  .countdown { display: flex; justify-content: center; gap: 10px; margin: 28px 0 16px; }
   .countdown div { min-width: 58px; }
   .countdown b { display: block; font-family: var(--en); font-size: 28px; font-weight: var(--regular); line-height: 1.2; }
   .countdown small { font-family: var(--en); font-size: var(--fs-en); font-weight: var(--en-weight); letter-spacing: 2px; color: var(--sub); }
   .countdown .sep { min-width: auto; font-family: var(--en); font-size: 24px; color: var(--faint); padding-top: 2px; }
   .dday-msg { font-size: var(--fs-body); color: var(--sub); margin: 0; }
   .dday-msg b { color: var(--wine); font-weight: var(--medium); }
-  .love-msg { margin: 8px 0 0; font-size: var(--fs-body); color: var(--sub); }
-  .love-msg b { color: var(--wine); font-weight: var(--medium); }
-  .love-msg .heart { display: inline-block; width: 13px; height: 13px; margin-right: 5px; vertical-align: -1px; color: var(--taupe); }
+  /* 함께 보낸 소중한 날 (+N일, 숫자가 굴러가며 맞춰짐) */
+  .together { margin: 32px 0 0; }
+  .together-label { margin: 0 0 4px; font-size: 16px; color: var(--taupe-dark); }
+  .together-num { margin: 0; display: inline-flex; align-items: baseline; font-family: var(--en); font-size: 28px; line-height: 1.2; color: var(--name); }
+  .together-num .sign { font-size: .62em; margin-right: 3px; }
+  .together-num .unit { font-family: var(--sans); font-size: .58em; margin-left: 4px; }
+  .reels { display: inline-flex; }
+  .digit { display: inline-block; height: 1.2em; overflow: hidden; }
+  .reel { display: flex; flex-direction: column; transform: translateY(0); transition: transform 1.8s cubic-bezier(.2, .8, .2, 1); }
+  .reel i { font-style: normal; height: 1.2em; line-height: 1.2em; }
+  .together.rolled .reel { transform: translateY(calc(var(--n) * -1.2em)); }
+  @media (prefers-reduced-motion: reduce) { .reel { transition: none; } }
 
   /* ───────── 5. 갤러리 ───────── */
   .gallery { padding-left: 0; padding-right: 0; }
@@ -283,7 +295,7 @@
   .venue-addr { color: var(--sub); font-size: 14px; margin: 0 0 4px; }
   .venue-addr-old { color: var(--sub); font-size: var(--fs-detail); line-height: 1.6; margin: 0 0 8px; }
   .venue-addr-old small { display: block; font-size: var(--fs-foot); color: var(--sub); }
-  .venue-tel { color: var(--sub); font-size: 14px; margin: 0 0 28px; }
+  .venue-tel { color: var(--sub); font-size: 14px; margin: 0 0 24px; }
   .transport .tag {
     display: inline-block; min-width: 38px; margin-right: 8px; padding: 0 6px; text-align: center;
     border: 1px solid var(--c); border-radius: 4px; color: var(--c);
@@ -291,7 +303,7 @@
   }
   .venue-tel a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
   .map {
-    height: 260px; margin: 0 -28px; background: var(--bg-alt); position: relative;
+    height: 260px; margin: 0 -24px; background: var(--bg-alt); position: relative;
     display: flex; align-items: center; justify-content: center; color: var(--sub); font-size: 13px;
   }
   .map-fallback { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px; }
@@ -299,7 +311,7 @@
   .map-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 10px; }
   .map-links .btn { padding: 0 6px; gap: 6px; }
   .map-links .mk { width: 8px; height: 8px; border-radius: 2px; flex: none; }
-  .transport { text-align: left; margin-top: 52px; }
+  .transport { text-align: left; margin-top: 36px; }
   .transport dl { margin: 0; }
   .transport .item { padding: 22px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 64px 1fr; gap: 12px; }
   .transport .item:last-child { border-bottom: 1px solid var(--line); }
@@ -348,7 +360,7 @@
   .seg input:checked + label { border-color: var(--point); color: var(--point); background: var(--paper); }
   .seg input:focus-visible + label { outline: 2px solid var(--point); outline-offset: 2px; }
 
-  .gb-form { margin-bottom: 36px; }
+  .gb-form { margin-bottom: 28px; }
   .gb-list { text-align: left; display: grid; gap: 10px; }
   .gb-item { padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
   .gb-item .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
@@ -359,7 +371,7 @@
 
   /* ───────── 9. 공유 ───────── */
   .share { display: grid; gap: 10px; }
-  footer { padding: 40px 28px calc(env(safe-area-inset-bottom) + 48px); text-align: center; font-family: var(--en); font-size: var(--fs-foot); font-weight: var(--en-weight); letter-spacing: 2px; color: var(--sub); border-top: 1px solid var(--line); }
+  footer { padding: 32px 24px calc(env(safe-area-inset-bottom) + 40px); text-align: center; font-family: var(--en); font-size: var(--fs-foot); font-weight: var(--en-weight); letter-spacing: 2px; color: var(--sub); border-top: 1px solid var(--line); }
 
   /* ───────── 바텀시트 / 토스트 / 음악 ───────── */
   .sheet-wrap { position: fixed; inset: 0; z-index: 90; display: none; }
@@ -498,7 +510,12 @@ const CONFIG = {
     // 신랑·신부 소개 카드
     photo: "groom.jpg",                         // images/ 폴더 안 파일명 (정사각형 권장)
     birth: "",                          // 생년월일 (비워 두면 표시 안 함)
-    intro: [],                          // 소개 문구 (비워 두면 표시 안 함)
+    intro: [                            // PROFILE 소개글 (한 줄에 12자 안팎 권장, 초안이니 자유롭게 바꾸세요)
+      "묵묵히 곁을 지켜주는 사람",
+      "작은 일에도 진심을 다하고",
+      "힘든 날엔 먼저 손 내미는",
+      "사람과 함께하려 합니다.",
+    ],
     pledge: "",                         // 다짐 한마디 (비워 두면 표시 안 함)
     father: { name: "구명진", phone: "010-0000-0000" },
     mother: { name: "강미령", phone: "010-0000-0000" },
@@ -507,7 +524,12 @@ const CONFIG = {
     name: "김단비", short: "단비", phone: "010-0000-0000", relation: "차녀",
     photo: "bride.jpg",
     birth: "",
-    intro: [],
+    intro: [
+      "웃음이 많은 다정한 사람",
+      "평범한 날도 반짝이게 하고",
+      "고마움을 잊지 않는",
+      "사람과 함께하려 합니다.",
+    ],
     pledge: "",
     father: { name: "김상우", phone: "010-0000-0000" },
     mother: { name: "조정연", phone: "010-0000-0000" },
@@ -518,15 +540,15 @@ const CONFIG = {
 
   // 두 사람이 처음 만난(사귄) 날 — D-day 아래 '함께한 날'에 쓰입니다. 비워 두면 표시 안 함.
   // 사귄 첫날을 1일로 셉니다.
-  metDate: "2024-08-31",
+  metDate: "2023-08-31",
 
   venue: {
     name: "그랜드힐컨벤션",
     hall: "3층 그랜드볼룸홀",
     address: "서울시 강남구 역삼로 607 (대치동)",
-    addressOld: "서울특별시 강남구 대치동 1004-3",   // 구 주소
-    addressNote: "내비게이션에서 구 주소로 검색하시면 입구로 안내됩니다",
-    tel: "[번호]",
+    addressOld: "",       // 구 주소 (비워 두면 표시 안 함) 예: "서울특별시 강남구 대치동 1004-3"
+    addressNote: "",      // 구 주소 아래 작은 안내 문구
+    tel: "",              // 예식장 전화번호 (비워 두면 표시 안 함)
     // 지도 좌표 — 비워 두면(null) 카카오맵이 위 주소로 위치를 자동으로 찾습니다.
     // 티맵 길안내를 좌표로 정확히 하고 싶으면 카카오맵에서 좌표를 확인해 숫자로 넣으세요 (예: 37.5, 127.06)
     lat: null,
@@ -646,17 +668,19 @@ document.documentElement.classList.add("js");
     <p class="label reveal">Invitation</p>
     <h2 class="title reveal">소중한 분들을 초대합니다</h2>
     <p class="greeting-text reveal" id="greetingText"></p>
-  </section>
-
-  <!-- 3. 신랑·신부 -->
-  <section id="couple">
-    <p class="label reveal">Groom &amp; Bride</p>
-    <h2 class="title reveal">신랑 · 신부를 소개합니다</h2>
-    <div class="profiles reveal" id="profiles"></div>
+    <div class="fam-divider reveal"></div>
+    <div class="family reveal" id="family"></div>
     <button class="btn reveal" id="contactBtn" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
       연락하기
     </button>
+  </section>
+
+  <!-- 3. 신랑·신부 -->
+  <section id="couple">
+    <p class="label reveal">Profile</p>
+    <h2 class="title reveal">두 사람을 소개합니다</h2>
+    <div class="pf-rows" id="profiles"></div>
   </section>
 
   <!-- 4. 달력 · D-day -->
@@ -667,7 +691,10 @@ document.documentElement.classList.add("js");
     <div class="calendar reveal" id="calGrid"></div>
     <div class="countdown reveal" id="countdown"></div>
     <p class="dday-msg reveal" id="ddayMsg"></p>
-    <p class="love-msg reveal" id="loveMsg" hidden></p>
+    <div class="together reveal" id="together" hidden>
+      <p class="together-label">함께 보낸 소중한 날</p>
+      <p class="together-num" id="togetherNum"></p>
+    </div>
   </section>
 
   <!-- 5. 갤러리 -->
@@ -919,20 +946,24 @@ document.documentElement.classList.add("js");
   $("#greetingText").textContent = C.greeting;
 
   /* ── 3. 신랑·신부 ── */
-  const phoneIcon = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.2 0-2.4-.2-3.6-.6-.3-.1-.7 0-1 .2l-2.2 2.2a15 15 0 0 1-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1A11 11 0 0 1 8.5 4c0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z"/></svg>';
-  const profile = (p, key, role) => `
-    <div class="profile ${key}">
-      <div class="profile-photo"><img src="${esc(img(p.photo))}" alt="${role} ${esc(p.name)}" loading="lazy" decoding="async"></div>
-      <p class="profile-name">
-        <span class="role">${role}</span><span class="nm">${esc(p.name)}</span>
-        ${p.phone ? `<a href="tel:${p.phone.replace(/[^0-9+]/g, "")}" aria-label="${role}에게 전화">${phoneIcon}</a>` : ""}
-      </p>
-      ${p.birth ? `<p class="birth">${esc(p.birth)}</p>` : ""}
-      ${p.intro && p.intro.length ? `<p class="intro">${p.intro.map(esc).join("\n")}</p>` : ""}
-      ${p.pledge ? `<p class="pledge">${esc(p.pledge)}</p>` : ""}
-      <p class="parents"><b>${esc(p.father.name)}·${esc(p.mother.name)}</b> 의 ${esc(p.relation)}</p>
+  // 인사말 하단: "구명진 · 강미령 의 차남 구동영"
+  const flower = '<svg class="fl" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6.6" r="3.6"/><circle cx="17.2" cy="10.4" r="3.6"/><circle cx="15.2" cy="16.5" r="3.6"/><circle cx="8.8" cy="16.5" r="3.6"/><circle cx="6.8" cy="10.4" r="3.6"/><circle cx="12" cy="12" r="2.3" fill="#fff"/></svg>';
+  const famRow = (p) => `<p class="fam-row">${flower}<span>${esc(p.father.name)} · ${esc(p.mother.name)}</span><span class="rel">의 ${esc(p.relation)}</span><span class="child">${esc(p.name)}</span></p>`;
+  $("#family").innerHTML = famRow(C.groom) + famRow(C.bride);
+
+  // PROFILE: 사진 ↔ 이름 지그재그 (소개 문구는 CONFIG의 intro·pledge에 적으면 표시)
+  const profile = (p, role, reverse) => {
+    const lines = [...(p.birth ? [p.birth] : []), ...(p.intro || []), ...(p.pledge ? [p.pledge] : [])];
+    return `
+    <div class="pf-row reveal${reverse ? " reverse" : ""}">
+      <div class="pf-photo"><img src="${esc(img(p.photo))}" alt="${role} ${esc(p.name)}" loading="lazy" decoding="async"></div>
+      <div class="pf-info">
+        <p class="pf-heading"><span class="pf-label">${role}</span><span class="pf-name">${esc(p.name)}</span></p>
+        ${lines.length ? `<p class="pf-content">${lines.map(esc).join("\n")}</p>` : ""}
+      </div>
     </div>`;
-  $("#profiles").innerHTML = profile(C.groom, "groom", "신랑") + profile(C.bride, "bride", "신부");
+  };
+  $("#profiles").innerHTML = profile(C.groom, "신랑", false) + profile(C.bride, "신부", true);
 
   const telIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
   const smsIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';
@@ -1005,7 +1036,7 @@ document.documentElement.classList.add("js");
   // 함께한 날 (한국 날짜 기준, 사귄 첫날 = 1일)
   let loveShownFor = "";
   function renderLove() {
-    const el = $("#loveMsg");
+    const el = $("#together");
     if (!C.metDate || !el) return;
     const [my, mm, md] = C.metDate.split("-").map(Number);
     const t = new Date(Date.now() + 9 * 3600e3);
@@ -1014,8 +1045,23 @@ document.documentElement.classList.add("js");
     loveShownFor = key;
     const days = Math.round((Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()) - Date.UTC(my, mm - 1, md)) / 86400e3) + 1;
     if (days < 1) return;
-    el.innerHTML = `<svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 4.2 13.5l-1-1.1a5.5 5.5 0 0 1 7.8-7.8l1 1.1 1-1.1a5.5 5.5 0 0 1 7.8 7.8l-1 1.1z"/></svg>함께한 지 <b>${days.toLocaleString()}일</b>째예요`;
+    const reel = Array.from({ length: 10 }, (_, i) => `<i>${i}</i>`).join("");
+    const digits = String(days).split("").map((d, i) =>
+      `<span class="digit"><span class="reel" style="--n:${d};transition-delay:${i * 0.12}s">${reel}</span></span>`).join("");
+    const num = $("#togetherNum");
+    num.setAttribute("aria-label", `${days}일`);
+    num.innerHTML = `<span class="sign" aria-hidden="true">+</span><span class="reels" aria-hidden="true">${digits}</span><span class="unit" aria-hidden="true">일</span>`;
     el.hidden = false;
+    // 화면에 보일 때 숫자가 0부터 굴러가며 맞춰짐
+    if (el.classList.contains("rolled")) return;
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { setTimeout(() => el.classList.add("rolled"), 300); io.disconnect(); }
+      }, { threshold: 0.6 });
+      io.observe(el);
+    } else {
+      el.classList.add("rolled");
+    }
   }
   const tickTimer = setInterval(tick, 1000);
   tick();
@@ -1107,12 +1153,20 @@ document.documentElement.classList.add("js");
   const V = C.venue;
   $("#venueName").textContent = `${V.name} ${V.hall}`;
   $("#venueAddr").textContent = V.address;
-  $("#venueAddrOld").innerHTML = V.addressOld
-    ? `(구) ${esc(V.addressOld)}${V.addressNote ? `<small>${esc(V.addressNote)}</small>` : ""}` : "";
+  if (V.addressOld) {
+    $("#venueAddrOld").innerHTML = `(구) ${esc(V.addressOld)}${V.addressNote ? `<small>${esc(V.addressNote)}</small>` : ""}`;
+  } else {
+    $("#venueAddrOld").remove();
+  }
   const hasCoord = typeof V.lat === "number" && typeof V.lng === "number";
-  $("#venueTel").innerHTML = /\d/.test(V.tel)
-    ? `Tel. <a href="tel:${V.tel.replace(/[^0-9]/g, "")}">${esc(V.tel)}</a>`
-    : `Tel. ${esc(V.tel)}`;
+  if (V.tel) {
+    $("#venueTel").innerHTML = /\d/.test(V.tel)
+      ? `Tel. <a href="tel:${V.tel.replace(/[^0-9]/g, "")}">${esc(V.tel)}</a>`
+      : `Tel. ${esc(V.tel)}`;
+  } else {
+    $("#venueTel").remove();
+    $("#venueAddr").style.marginBottom = "24px";   // 전화번호 자리만큼 아래 여백 유지
+  }
 
   function mapFallback() {
     $("#map").innerHTML = `<div class="map-fallback">
