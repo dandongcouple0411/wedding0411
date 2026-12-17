@@ -231,7 +231,8 @@
   .dday-msg b { color: var(--wine); font-weight: var(--medium); }
   /* 함께 보낸 소중한 날 (+N일, 숫자가 굴러가며 맞춰짐) */
   .together { margin: 32px 0 0; }
-  .together-label { margin: 0 0 4px; font-size: 16px; color: var(--taupe-dark); }
+  .together-label { margin: 0 0 4px; font-size: 16px; color: var(--taupe-dark); display: flex; justify-content: center; align-items: center; gap: 8px; }
+  .together-label .heart { width: 13px; height: 13px; flex: none; color: var(--taupe); opacity: .8; }
   .together-num { margin: 0; display: inline-flex; align-items: baseline; font-family: var(--en); font-size: 28px; line-height: 1.2; color: var(--name); }
   .together-num .sign { font-size: .62em; margin-right: 3px; }
   .together-num .unit { font-family: var(--sans); font-size: .58em; margin-left: 4px; }
@@ -692,7 +693,11 @@ document.documentElement.classList.add("js");
     <div class="countdown reveal" id="countdown"></div>
     <p class="dday-msg reveal" id="ddayMsg"></p>
     <div class="together reveal" id="together" hidden>
-      <p class="together-label">함께 보낸 소중한 날</p>
+      <p class="together-label">
+        <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21 4.2 13.5l-1-1.1a5.5 5.5 0 0 1 7.8-7.8l1 1.1 1-1.1a5.5 5.5 0 0 1 7.8 7.8l-1 1.1z"/></svg>
+        함께 보낸 소중한 날
+        <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21 4.2 13.5l-1-1.1a5.5 5.5 0 0 1 7.8-7.8l1 1.1 1-1.1a5.5 5.5 0 0 1 7.8 7.8l-1 1.1z"/></svg>
+      </p>
       <p class="together-num" id="togetherNum"></p>
     </div>
   </section>
