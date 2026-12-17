@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F4F3F1">
 <meta name="format-detection" content="telephone=no">
 <title>구동영 ♥ 김단비 결혼합니다</title>
-<meta name="description" content="2027년 4월 11일 일요일 오후 12시, 그랜드힐컨벤션 3층 그랜드볼룸홀">
+<meta name="description" content="2027년 4월 11일 일요일 오후 12시, 그랜드힐 컨벤션 그랜드볼룸 3F">
 
 <!--
   ▼ 카카오톡·SNS 미리보기 (크롤러는 JS를 실행하지 않으므로 여기 값을 직접 수정하세요)
@@ -16,7 +16,7 @@
 -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="구동영 ♥ 김단비 결혼합니다">
-<meta property="og:description" content="2027년 4월 11일 일요일 오후 12시 · 그랜드힐컨벤션 3층 그랜드볼룸홀">
+<meta property="og:description" content="2027년 4월 11일 일요일 오후 12시 · 그랜드힐 컨벤션 그랜드볼룸 3F">
 <meta property="og:image" content="https://dandongcouple0411.github.io/wedding0411/images/og-image.jpg">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="800">
@@ -54,6 +54,7 @@
     --faint: #BBBBBB;
     --sunday: #999999;         /* 달력 일요일 */
     --groom: var(--taupe);     /* 소개 카드 '신랑' 표시 */
+    --highlight: #F6E3A6;      /* 형광펜 강조 색 (부드러운 버터 옐로) — 예: 블러시 핑크 #F2D3CF, 세이지 #DDE5D3 */
 
     /* ── 서체 ── */
     --serif: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;   /* 메인 타이틀·이름 (고운돋움) */
@@ -66,7 +67,7 @@
     --fs-en: 14px;        /* 상단 영문 문구 (자간 2px) */
     --en-weight: 500;     /* 영문 문구 굵기 (Crimson Pro Medium) */
     --en-color: var(--taupe); /* 영문 문구 색 */
-    --fs-name: 32px;      /* 신랑·신부 이름 (자간 1px) */
+    --fs-name: 28px;      /* 신랑·신부 이름 (자간 1px) */
     --fs-main: 24px;      /* 메인 타이틀 */
     --fs-title: 19px;     /* 섹션별 소제목 */
     --fs-date: 15px;      /* 예식 날짜 및 시간 (Medium) */
@@ -189,7 +190,6 @@
   .fam-divider { width: 32px; height: 1px; background: var(--line); margin: 36px auto 24px; }
   .family { display: grid; gap: 8px; margin: 0 0 24px; }
   .fam-row { margin: 0; display: flex; justify-content: center; align-items: center; gap: 6px; font-size: var(--fs-body); color: var(--text); }
-  .fam-row .fl { width: 12px; height: 12px; flex: none; color: var(--taupe); opacity: .55; }
   .fam-row .rel { color: var(--sub); }
   .fam-row .child { color: var(--name); font-size: 16px; margin-left: 2px; }
 
@@ -320,6 +320,11 @@
   .transport dd { margin: 0; font-size: var(--fs-body); line-height: 1.8; color: var(--text); }
   .transport dd p { margin: 0 0 4px; }
   .transport dd p:last-child { margin: 0; }
+  .transport mark.hl {
+    color: #3F3632; padding: 0 2px; margin: 0 -2px;
+    -webkit-text-stroke: .45px currentColor;   /* 고운돋움은 굵기가 하나뿐이라 외곽선으로 살짝 굵게 */
+    background: linear-gradient(transparent 50%, var(--highlight) 50%);
+  }
 
   /* ───────── 8. 마음 전하실 곳 ───────── */
   .acc { text-align: left; display: grid; gap: 10px; margin-top: 8px; }
@@ -507,7 +512,7 @@ const CONFIG = {
   BACKEND_URL: "https://script.google.com/macros/s/AKfycbwm3lw62fodIvjI1DySWzh97UwC-Fnf87gkK4o5RPXuZRQB8-jjNQEUhrdak0MuhdMlww/exec",
 
   groom: {
-    name: "구동영", short: "동영", phone: "010-0000-0000", relation: "차남",
+    name: "구동영", short: "동영", phone: "010-4100-5276", relation: "차남",
     // 신랑·신부 소개 카드
     photo: "groom.jpg",                         // images/ 폴더 안 파일명 (정사각형 권장)
     birth: "",                          // 생년월일 (비워 두면 표시 안 함)
@@ -518,11 +523,11 @@ const CONFIG = {
       "사람과 함께하려 합니다.",
     ],
     pledge: "",                         // 다짐 한마디 (비워 두면 표시 안 함)
-    father: { name: "구명진", phone: "010-0000-0000" },
-    mother: { name: "강미령", phone: "010-0000-0000" },
+    father: { name: "구명진", phone: "" },   // 번호 받으면 입력 (비워 두면 연락처 목록에서 숨김)
+    mother: { name: "강미령", phone: "" },
   },
   bride: {
-    name: "김단비", short: "단비", phone: "010-0000-0000", relation: "차녀",
+    name: "김단비", short: "단비", phone: "010-2616-9577", relation: "차녀",
     photo: "bride.jpg",
     birth: "",
     intro: [
@@ -532,8 +537,8 @@ const CONFIG = {
       "사람과 함께하려 합니다.",
     ],
     pledge: "",
-    father: { name: "김상우", phone: "010-0000-0000" },
-    mother: { name: "조정연", phone: "010-0000-0000" },
+    father: { name: "김상우", phone: "010-5389-9577" },
+    mother: { name: "조정연", phone: "010-9256-9577" },
   },
 
   // 예식 일시 (한국 시간)
@@ -544,8 +549,8 @@ const CONFIG = {
   metDate: "2023-08-31",
 
   venue: {
-    name: "그랜드힐컨벤션",
-    hall: "3층 그랜드볼룸홀",
+    name: "그랜드힐 컨벤션",
+    hall: "그랜드볼룸 3F",
     address: "서울시 강남구 역삼로 607 (대치동)",
     addressOld: "",       // 구 주소 (비워 두면 표시 안 함) 예: "서울특별시 강남구 대치동 1004-3"
     addressNote: "",      // 구 주소 아래 작은 안내 문구
@@ -556,14 +561,14 @@ const CONFIG = {
     lng: null,
   },
 
-  greeting: `서로 다른 길을 걸어온 두 사람이
-이제 같은 길을 함께 걷고자 합니다.
+  greeting: `늦여름 어느 날 시작된 인연이
+따스한 봄날, 하나의 약속이 됩니다.
 
-늘 곁에서 아껴 주신 분들을 모시고
-평생을 약속하는 자리를 마련했습니다.
+서로의 가장 좋은 친구이자
+평생의 동반자가 되려 합니다.
 
-귀한 걸음으로 함께해 주시면
-더없는 기쁨으로 간직하겠습니다.`,
+저희의 새로운 시작을
+따뜻한 마음으로 축복해 주세요.`,
 
   // 사진: images/ 폴더에 넣고 파일명만 적으세요. 순서대로 표시됩니다.
   images: {
@@ -591,7 +596,7 @@ const CONFIG = {
     // 한 줄은 문자열, 또는 { tag: "표시", color: "색", text: "내용" } 형태로 색 태그를 붙일 수 있습니다.
     { title: "지하철", lines: [
       { tag: "2호선", text: "삼성역" },
-      "1번 출구 : 셔틀버스 항시 대기",
+      { text: "1번 출구 : 셔틀버스 항시 대기", em: true },   // em: true → 형광펜처럼 강조
       "2번 출구 : 도보 약 5분",
     ] },
     { title: "버스", lines: [
@@ -599,8 +604,7 @@ const CONFIG = {
       { tag: "지선", text: "2413, 3411, 3422, 4318, 11-3" },
       { tag: "광역", text: "9407, 6900" },
     ] },
-    { title: "셔틀", lines: ["삼성역 1번 출구 앞 셔틀버스 항시 대기"] },
-    { title: "주차", lines: ["[주차 안내 — 예: 건물 지하 주차장 2시간 무료]"] },
+    { title: "주차", lines: ["약 800대 규모 주차 가능", "3시간 무료 주차 자동 지원"] },
   ],
 
   // 마음 전하실 곳
@@ -952,8 +956,7 @@ document.documentElement.classList.add("js");
 
   /* ── 3. 신랑·신부 ── */
   // 인사말 하단: "구명진 · 강미령 의 차남 구동영"
-  const flower = '<svg class="fl" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6.6" r="3.6"/><circle cx="17.2" cy="10.4" r="3.6"/><circle cx="15.2" cy="16.5" r="3.6"/><circle cx="8.8" cy="16.5" r="3.6"/><circle cx="6.8" cy="10.4" r="3.6"/><circle cx="12" cy="12" r="2.3" fill="#fff"/></svg>';
-  const famRow = (p) => `<p class="fam-row">${flower}<span>${esc(p.father.name)} · ${esc(p.mother.name)}</span><span class="rel">의 ${esc(p.relation)}</span><span class="child">${esc(p.name)}</span></p>`;
+  const famRow = (p) => `<p class="fam-row"><span>${esc(p.father.name)} · ${esc(p.mother.name)}</span><span class="rel">의 ${esc(p.relation)}</span><span class="child">${esc(p.name)}</span></p>`;
   $("#family").innerHTML = famRow(C.groom) + famRow(C.bride);
 
   // PROFILE: 사진 ↔ 이름 지그재그 (소개 문구는 CONFIG의 intro·pledge에 적으면 표시)
@@ -1230,9 +1233,12 @@ document.documentElement.classList.add("js");
 
   /* ── 7. 교통 안내 ── */
   $("#transport").innerHTML = C.transport.map((t) =>
-    `<div class="item"><dt>${esc(t.title)}</dt><dd>${t.lines.map((l) => typeof l === "string"
-      ? `<p>${esc(l)}</p>`
-      : `<p><span class="tag" style="--c:${esc(l.color || "var(--sub)")}">${esc(l.tag)}</span>${esc(l.text)}</p>`).join("")}</dd></div>`).join("");
+    `<div class="item"><dt>${esc(t.title)}</dt><dd>${t.lines.map((l) => {
+      if (typeof l === "string") return `<p>${esc(l)}</p>`;
+      const tag = l.tag ? `<span class="tag" style="--c:${esc(l.color || "var(--sub)")}">${esc(l.tag)}</span>` : "";
+      const text = l.em ? `<mark class="hl">${esc(l.text)}</mark>` : esc(l.text);
+      return `<p>${tag}${text}</p>`;
+    }).join("")}</dd></div>`).join("");
 
   /* ── 8. 계좌 ── */
   const chevron = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg>';
