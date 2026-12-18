@@ -91,8 +91,8 @@
     font-family: var(--sans);
     font-size: var(--fs-body);
     font-weight: var(--regular);
-    line-height: 1.8;
-    letter-spacing: -0.01em;
+    line-height: 1.6;
+    letter-spacing: -0.04em;   /* 고운돋움은 기본 자간이 넓어 살짝 좁힘 */
     word-break: keep-all;
     -webkit-tap-highlight-color: transparent;
   }
@@ -110,13 +110,13 @@
     overflow: hidden;
   }
 
-  section { padding: 64px 24px; text-align: center; }
+  section { padding: 48px 24px; text-align: center; }
   section + section { border-top: 1px solid var(--line); }
   .label {
     font-family: var(--en);
     font-size: var(--fs-en);
     font-weight: var(--en-weight);
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     color: var(--en-color);
     text-transform: uppercase;
     margin: 0 0 12px;
@@ -127,14 +127,14 @@
     font-size: var(--fs-title);
     font-weight: var(--regular);
     line-height: 1.5;
-    margin: 0 0 32px;
-    letter-spacing: 0;
+    margin: 0 0 24px;
+    letter-spacing: -0.03em;
     color: var(--title);
   }
   #greeting .title { font-size: var(--fs-main); }   /* 메인 타이틀 */
   .serif { font-family: var(--serif); }
   .muted { color: var(--sub); }
-  .small { font-size: var(--fs-body); line-height: 1.8; }
+  .small { font-size: var(--fs-body); line-height: 1.6; }
 
   /* 스크롤 등장 애니메이션 (JS 동작 시에만 숨김) */
   .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
@@ -170,26 +170,26 @@
   @keyframes coverIn { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .cover-photo img { animation: none; } }
   .cover-date-en {
-    font-family: var(--en); font-size: var(--fs-en); font-weight: var(--en-weight); letter-spacing: 2px; color: var(--date);
-    margin: 48px 0 16px; padding-left: 2px;
+    font-family: var(--en); font-size: var(--fs-en); font-weight: var(--en-weight); letter-spacing: 1.5px; color: var(--date);
+    margin: 40px 0 14px; padding-left: 2px;
   }
   .cover-names {
-    font-family: var(--serif); font-size: var(--fs-name); font-weight: var(--regular); letter-spacing: 1px; line-height: 1.4;
+    font-family: var(--serif); font-size: var(--fs-name); font-weight: var(--regular); letter-spacing: 0; line-height: 1.4;
     margin: 0; color: var(--name);
     display: flex; align-items: center; justify-content: center; gap: 14px;
   }
   .cover-names .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--point); }
-  .cover-info { margin-top: 22px; color: var(--sub); font-size: var(--fs-body); line-height: 1.8; }
+  .cover-info { margin-top: 22px; color: var(--sub); font-size: var(--fs-body); line-height: 1.6; }
   .date-text { font-size: var(--fs-date); font-weight: var(--medium); color: var(--date); }
 
   /* ───────── 2. 인사말 ───────── */
   /* 커버 바로 아래 이어서: 구분선·제목 없이 예식장 줄 밑에 인사말이 오도록 */
-  #greeting { border-top: 0; padding-top: 40px; }
-  .greeting-text { font-size: var(--fs-greeting); line-height: 1.8; margin: 0; white-space: pre-line; }
+  #greeting { border-top: 0; padding-top: 32px; }
+  .greeting-text { font-size: var(--fs-greeting); line-height: 1.6; margin: 0; white-space: pre-line; }
 
   /* ───────── 3. 신랑·신부 ───────── */
   /* 인사말 하단: 혼주와 신랑·신부 */
-  .fam-divider { width: 32px; height: 1px; background: var(--line); margin: 36px auto 24px; }
+  .fam-divider { width: 32px; height: 1px; background: var(--line); margin: 28px auto 20px; }
   .family { display: grid; gap: 8px; margin: 0 0 24px; }
   .fam-row { margin: 0; display: flex; justify-content: center; align-items: center; gap: 6px; font-size: var(--fs-body); color: var(--text); }
   .fam-row .rel { color: var(--sub); }
@@ -205,7 +205,7 @@
   .pf-heading { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); line-height: 1.4; }
   .pf-label { font-size: var(--fs-detail); color: var(--sub); margin-right: 8px; }
   .pf-name { font-size: 20px; color: var(--name); }
-  .pf-content { margin: 12px 0 0; font-size: var(--fs-detail); line-height: 1.8; color: var(--text); white-space: pre-line; }
+  .pf-content { margin: 12px 0 0; font-size: var(--fs-detail); line-height: 1.6; color: var(--text); white-space: pre-line; }
 
   /* ───────── 4. 달력 ───────── */
   #calendar .label { color: var(--date); }   /* SAVE THE DATE 자리 */
@@ -224,15 +224,15 @@
     width: 36px; height: 36px; border-radius: 50%; background: var(--taupe); color: #FFFFFF;
     display: inline-flex; align-items: center; justify-content: center;
   }
-  .countdown { display: flex; justify-content: center; gap: 10px; margin: 28px 0 16px; }
+  .countdown { display: flex; justify-content: center; gap: 10px; margin: 24px 0 14px; }
   .countdown div { min-width: 58px; }
   .countdown b { display: block; font-family: var(--en); font-size: 28px; font-weight: var(--regular); line-height: 1.2; }
-  .countdown small { font-family: var(--en); font-size: var(--fs-en); font-weight: var(--en-weight); letter-spacing: 2px; color: var(--sub); }
+  .countdown small { font-family: var(--en); font-size: var(--fs-en); font-weight: var(--en-weight); letter-spacing: 1.5px; color: var(--sub); }
   .countdown .sep { min-width: auto; font-family: var(--en); font-size: 24px; color: var(--faint); padding-top: 2px; }
   .dday-msg { font-size: var(--fs-body); color: var(--sub); margin: 0; }
   .dday-msg b { color: var(--wine); font-weight: var(--medium); }
   /* 함께 보낸 소중한 날 (+N일, 숫자가 굴러가며 맞춰짐) */
-  .together { margin: 32px 0 0; }
+  .together { margin: 24px 0 0; }
   .together-label { margin: 0 0 4px; font-size: 16px; color: var(--taupe-dark); display: flex; justify-content: center; align-items: center; gap: 8px; }
   .together-label .heart { width: 13px; height: 13px; flex: none; color: var(--taupe); opacity: .8; }
   .together-num { margin: 0; display: inline-flex; align-items: baseline; font-family: var(--en); font-size: 28px; line-height: 1.2; color: var(--name); }
@@ -316,12 +316,12 @@
   .map-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 10px; }
   .map-links .btn { padding: 0 6px; gap: 6px; }
   .map-links .mk { width: 8px; height: 8px; border-radius: 2px; flex: none; }
-  .transport { text-align: left; margin-top: 36px; }
+  .transport { text-align: left; margin-top: 28px; }
   .transport dl { margin: 0; }
   .transport .item { padding: 22px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 64px 1fr; gap: 12px; }
   .transport .item:last-child { border-bottom: 1px solid var(--line); }
   .transport dt { color: var(--point); font-size: var(--fs-body); font-weight: var(--medium); }
-  .transport dd { margin: 0; font-size: var(--fs-body); line-height: 1.8; color: var(--text); }
+  .transport dd { margin: 0; font-size: var(--fs-body); line-height: 1.6; color: var(--text); }
   .transport dd p { margin: 0 0 4px; }
   .transport dd p:last-child { margin: 0; }
   .transport mark.hl {
@@ -370,18 +370,18 @@
   .seg input:checked + label { border-color: var(--point); color: var(--point); background: var(--paper); }
   .seg input:focus-visible + label { outline: 2px solid var(--point); outline-offset: 2px; }
 
-  .gb-form { margin-bottom: 28px; }
+  .gb-form { margin-bottom: 24px; }
   .gb-list { text-align: left; display: grid; gap: 10px; }
   .gb-item { padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
   .gb-item .head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
   .gb-item .name { font-size: var(--fs-body); font-weight: var(--medium); }
   .gb-item .date { font-size: var(--fs-foot); color: var(--faint); }
-  .gb-item .msg { font-size: var(--fs-body); line-height: 1.8; margin: 0; white-space: pre-wrap; word-break: break-word; }
+  .gb-item .msg { font-size: var(--fs-body); line-height: 1.6; margin: 0; white-space: pre-wrap; word-break: break-word; }
   .gb-empty { text-align: center; color: var(--sub); font-size: var(--fs-body); padding: 20px 0; }
 
   /* ───────── 9. 공유 ───────── */
   .share { display: grid; gap: 10px; }
-  footer { padding: 32px 24px calc(env(safe-area-inset-bottom) + 40px); text-align: center; font-family: var(--en); font-size: var(--fs-foot); font-weight: var(--en-weight); letter-spacing: 2px; color: var(--sub); border-top: 1px solid var(--line); }
+  footer { padding: 32px 24px calc(env(safe-area-inset-bottom) + 40px); text-align: center; font-family: var(--en); font-size: var(--fs-foot); font-weight: var(--en-weight); letter-spacing: 1.5px; color: var(--sub); border-top: 1px solid var(--line); }
 
   /* ───────── 바텀시트 / 토스트 / 음악 ───────── */
   .sheet-wrap { position: fixed; inset: 0; z-index: 90; display: none; }
@@ -398,7 +398,7 @@
   .popup-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; color: var(--faint); }
   .popup-x svg { width: 24px; height: 24px; }
   .popup h3 { margin: 0 0 20px; font-family: var(--serif); font-weight: var(--regular); font-size: var(--fs-title); color: var(--title); }
-  .popup-msg { margin: 0; font-size: var(--fs-greeting); line-height: 1.8; color: var(--text); white-space: pre-line; }
+  .popup-msg { margin: 0; font-size: var(--fs-greeting); line-height: 1.6; color: var(--text); white-space: pre-line; }
   .popup-hr { border: 0; border-top: 1px dashed var(--line); margin: 26px 0 22px; }
   .popup-info { list-style: none; margin: 0 0 30px; padding: 0; text-align: left; display: grid; gap: 8px; font-size: var(--fs-body); color: var(--text); }
   .popup-info li { display: flex; align-items: center; gap: 10px; }
@@ -421,7 +421,7 @@
   .sheet-head button { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: var(--sub); }
   .sheet-head svg { width: 20px; height: 20px; }
   .contact-group + .contact-group { margin-top: 24px; }
-  .contact-group h4 { margin: 0 0 4px; font-size: var(--fs-en); letter-spacing: 2px; color: var(--en-color); font-family: var(--en); font-weight: var(--en-weight); text-align: left; }
+  .contact-group h4 { margin: 0 0 4px; font-size: var(--fs-en); letter-spacing: 1.5px; color: var(--en-color); font-family: var(--en); font-weight: var(--en-weight); text-align: left; }
   .contact-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .contact-row .who { font-size: var(--fs-parent); font-weight: var(--medium); }
   .contact-row .who small { color: var(--sub); font-size: var(--fs-detail); font-weight: var(--regular); margin-right: 8px; }
