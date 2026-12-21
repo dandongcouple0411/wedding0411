@@ -527,8 +527,8 @@ const CONFIG = {
       "사람과 함께하려 합니다.",
     ],
     pledge: "",                         // 다짐 한마디 (비워 두면 표시 안 함)
-    father: { name: "구명진", phone: "" },   // 번호 받으면 입력 (비워 두면 연락처 목록에서 숨김)
-    mother: { name: "강미령", phone: "" },
+    father: { name: "구명진", phone: "010-3882-5276" },
+    mother: { name: "강미령", phone: "010-9667-5276" },
   },
   bride: {
     name: "김단비", short: "단비", phone: "010-2616-9577", relation: "차녀",
@@ -561,8 +561,8 @@ const CONFIG = {
     tel: "",              // 예식장 전화번호 (비워 두면 표시 안 함)
     // 지도 좌표 — 비워 두면(null) 카카오맵이 위 주소로 위치를 자동으로 찾습니다.
     // 티맵 길안내를 좌표로 정확히 하고 싶으면 카카오맵에서 좌표를 확인해 숫자로 넣으세요 (예: 37.5, 127.06)
-    lat: null,
-    lng: null,
+    lat: 37.506071,       // 그랜드힐컨벤션 (카카오맵 장소 좌표)
+    lng: 127.066728,
   },
 
   greeting: `늦여름 어느 날 시작된 인연이
@@ -611,17 +611,17 @@ const CONFIG = {
     { title: "주차", lines: ["약 800대 규모 주차 가능", "3시간 무료 주차 자동 지원"] },
   ],
 
-  // 마음 전하실 곳
+  // 마음 전하실 곳 (number 를 비워 두면 그 줄은 표시하지 않음)
   accounts: {
     groom: [
-      { role: "신랑",        holder: "구동영", bank: "[은행]", number: "[계좌번호]" },
-      { role: "신랑 아버지", holder: "구명진", bank: "[은행]", number: "[계좌번호]" },
-      { role: "신랑 어머니", holder: "강미령", bank: "[은행]", number: "[계좌번호]" },
+      { role: "신랑",        holder: "구동영", bank: "토스뱅크", number: "1001-8250-9689" },
+      { role: "신랑 아버지", holder: "구명진", bank: "우리은행", number: "792-213859-02-001" },
+      { role: "신랑 어머니", holder: "강미령", bank: "우리은행", number: "1002-760-053331" },
     ],
     bride: [
-      { role: "신부",        holder: "김단비", bank: "[은행]", number: "[계좌번호]" },
-      { role: "신부 아버지", holder: "김상우", bank: "[은행]", number: "[계좌번호]" },
-      { role: "신부 어머니", holder: "조정연", bank: "[은행]", number: "[계좌번호]" },
+      { role: "신부",        holder: "김단비", bank: "하나은행", number: "876-910187-79407" },
+      { role: "신부 아버지", holder: "김상우", bank: "기업은행", number: "032-050288-01-012" },
+      { role: "신부 어머니", holder: "조정연", bank: "신한은행", number: "110-209-593210" },
     ],
   },
 
@@ -1258,7 +1258,7 @@ document.documentElement.classList.add("js");
         <span>${title}</span>${chevron}
       </button>
       <div class="acc-panel" id="acc-${key}"><div class="acc-inner">
-        ${list.map((a, i) => `
+        ${list.map((a, i) => !a.number ? "" : `
           <div class="acc-row">
             <div><div class="who">${esc(a.role)} · ${esc(a.holder)}</div><div class="num">${esc(a.bank)} ${esc(a.number)}</div></div>
             <button class="btn" type="button" data-acc="${key}:${i}">복사</button>
