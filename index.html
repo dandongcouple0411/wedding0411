@@ -590,9 +590,12 @@ const CONFIG = {
       "gallery-22.jpg", "gallery-23.jpg", "gallery-24.jpg",
       "gallery-25.jpg", "gallery-26.jpg", "gallery-27.jpg",
       "gallery-28.jpg", "gallery-29.jpg", "gallery-30.jpg",
+      "gallery-31.jpg", "gallery-32.jpg", "gallery-33.jpg",
+      "gallery-34.jpg", "gallery-35.jpg",
     ],
+    thumbs: "thumbs/",       // 목록에 보이는 작은 정사각형 사진 폴더 (images/thumbs/). 없으면 큰 사진을 대신 씁니다.
     galleryInitial: 9,       // 처음에 보여줄 장수
-    galleryStep: 12,         // '사진 더보기'를 누를 때마다 더 보여줄 장수 (3의 배수 권장)
+    galleryStep: 15,         // '사진 더보기'를 누를 때마다 더 보여줄 장수 (3의 배수 권장)
   },
 
   // 교통 안내 — 줄 단위 배열. 필요 없는 항목은 지우면 됩니다.
@@ -1080,7 +1083,7 @@ document.documentElement.classList.add("js");
   const photos = C.images.gallery;
   $("#galleryGrid").innerHTML = photos.map((f, i) =>
     `<button type="button" data-i="${i}" class="${i >= C.images.galleryInitial ? "hidden" : ""}" aria-label="사진 ${i + 1} 크게 보기">
-       <img src="${esc(img(f))}" alt="" loading="lazy" decoding="async">
+       <img src="${esc(img((C.images.thumbs || "") + f))}" data-full="${esc(img(f))}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.dataset.full">
      </button>`).join("");
   if (photos.length > C.images.galleryInitial) {
     const grid = $("#galleryGrid"), more = $("#galleryMore"), label = $("#galleryMoreLabel");

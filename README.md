@@ -5,10 +5,12 @@
 ```
 청첩장/
 ├─ index.html        ← 청첩장 본체 (상단 CONFIG에서 내용 수정)
-├─ images/           ← 사진 (지금은 자리 표시 이미지)
+├─ images/           ← 웹용으로 줄인 사진
 │   ├─ cover.jpg         대표 사진 (세로 3:4 권장)
 │   ├─ og-image.jpg      카카오톡 미리보기 썸네일 (정사각형 800×800 권장)
-│   └─ gallery-01~09.jpg 갤러리
+│   ├─ gallery-01~35.jpg 갤러리 (눌렀을 때 크게 보이는 사진)
+│   └─ thumbs/           갤러리 목록용 정사각형 사진 (파일명은 gallery와 같게)
+├─ 원본사진/         ← 원본 보관용. 용량이 커서 GitHub에는 올리지 않음 (.gitignore)
 ├─ music/            ← bgm.mp3 를 넣으면 배경 음악 버튼이 나타남
 ├─ apps-script.gs    ← RSVP·방명록 저장용 (Google 스프레드시트)
 └─ README.md
@@ -31,7 +33,8 @@
 
 ## 2. 사진 교체
 
-`images/` 폴더에 사진을 넣고 `CONFIG.images.gallery` 배열의 파일명만 바꾸면 됩니다.
+`CONFIG.images.gallery` 배열에 적힌 순서대로 표시됩니다. 순서만 바꿀 때는 배열의 파일명 순서를 바꾸세요.
+사진을 교체할 때는 `images/`와 `images/thumbs/`(정사각형 480px)에 같은 이름으로 넣습니다. `thumbs`에 파일이 없으면 큰 사진이 대신 보입니다.
 모바일 로딩 속도를 위해 긴 변 1600px, 장당 500KB 이하로 줄여서 넣는 것을 권장합니다.
 
 ## 3. 카카오 키 설정
